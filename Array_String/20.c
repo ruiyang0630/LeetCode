@@ -4,10 +4,13 @@
 
 
 bool isValid(char* s) {
-    char* stack = malloc(sizeof(char) * strlen(s));
+    int s_len = strlen(s);
+    if (s_len % 2 != 0) return false;
+
+    char* stack = malloc(sizeof(char) * (s_len / 2));
     int stack_top = -1;
 
-    for (int i=0; s[i]!='\0'; i++) {
+    for (int i=0; i<s_len; i++) {
         if (s[i] == '(' || s[i] == '[' || s[i] == '{') {
             stack[++stack_top] = s[i];
         }
@@ -20,6 +23,7 @@ bool isValid(char* s) {
         }
     }
 
+    free(stack);
     if(stack_top == -1) return true;
     else return false;
 }
