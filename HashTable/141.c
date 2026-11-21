@@ -7,16 +7,14 @@ typedef struct ListNode {
     struct ListNode* next;
 } ListNode;
 
-
 bool hasCycle(struct ListNode *head) {
-    struct ListNode* slow = head;
     struct ListNode* fast = head;
     
     while(fast != NULL && fast->next != NULL) {
-        slow = slow->next;
+        head = head->next;
         fast = fast->next->next;
 
-        if (slow == fast) return true;
+        if (head == fast) return true;
     }
 
     return false;
