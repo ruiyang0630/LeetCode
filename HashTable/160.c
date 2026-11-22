@@ -7,17 +7,18 @@ typedef struct ListNode {
 } ListNode;
 
 struct ListNode *getIntersectionNode(struct ListNode *headA, struct ListNode *headB) {
-    struct ListNode* trace_B;
-    
-    while (headA != NULL) {
-        trace_B = headB;
-        while (trace_B != NULL) {
-            if(headA == trace_B) return headA;
+    struct ListNode* trace_A = headA;
+    struct ListNode* trace_B = headB;
 
-            trace_B = trace_B->next;
-        }
+    while (headA != NULL && headB != NULL) {       
+        if ((trace_A != NULL) && (trace_A == trace_B)) return trace_A;
+        else if (headA == headB) return headA;
 
-        headA = headA->next;    
+        if (trace_A != NULL) trace_A = trace_A->next;
+        else headB = headB->next;
+
+        if (trace_B != NULL) trace_B = trace_B->next;
+        else headA = headA->next;
     }
 
     return NULL;
