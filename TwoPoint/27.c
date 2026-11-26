@@ -36,24 +36,11 @@ void quickSort(int *nums, int start, int end) {
 }
 
 int removeElement(int* nums, int numsSize, int val) {
-    int tail = numsSize - 1;
-    int cnt = 0;
+    int j=0;
 
-    for (int i=0; i<numsSize; i++) {
-        while (tail >= 0 && nums[tail] == val) {
-            cnt++;
-            tail--;
-        }
+    for (int i=0; i<numsSize; i++) if (nums[i] != val) nums[j++] = nums[i];
 
-        if (i >= tail) break;
-
-        if (nums[i] == val) {
-            nums[i] = nums[tail--];
-            cnt++;
-        }
-    }
-
-    return numsSize-cnt;
+    return j;
 }
 
 int main() {
