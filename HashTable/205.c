@@ -2,24 +2,20 @@
 #include <stdbool.h>
 
 
-typedef struct{
-    char val;
-    bool used;
-    bool map;
-} HashMap;
-
 bool isIsomorphic(char* s, char* t) {
-    HashMap map[128] = {0, false};
+    char map_s[128] = {0};
+    char map_t[128] = {0};
 
     for(int i=0; s[i]!='\0'; i++) {
-        if (!map[s[i]].used) {
-            if (map[t[i]].map) return false;
+        char c1 = s[i];
+        char c2 = t[i];
 
-            map[s[i]].val = t[i];
-            map[s[i]].used = true;
-            map[t[i]].map = true;
+        if (map_s[c1] == 0 && map_t[c2] == 0) {
+            map_s[c1] = c2;
+            map_t[c2] = c1;
         }
-        else if (map[s[i]].val != t[i]) return false;
+        else if (map_s[c1] != c2) return false;
+
     }
 
     return true;
