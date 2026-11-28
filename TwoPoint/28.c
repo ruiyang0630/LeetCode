@@ -1,25 +1,23 @@
 #include <stdio.h>
+#include <string.h>
 
 
 int strStr(char* haystack, char* needle) {
-    int j=0;
-    
-    for (int i=0; haystack[i]!='\0'; i++) {
-        while (haystack[i+j] == needle[j]) {
-            j++;
+    int haystack_len = strlen(haystack);
+    int needle_len = strlen(needle);
 
-            if (needle[j] == '\0') return i;
-        }
+    if (needle_len > haystack_len) return -1;
 
-        j=0;
+    for (int i=0; i<=haystack_len-needle_len; i++) {
+        if ((haystack[i] == needle[0]) && (strncmp(haystack + i, needle, needle_len) == 0)) return i;
     }
 
     return -1;
 }
 
 int main() {
-    char* haystack = "s";
-    char* needle = "s";
+    char* haystack = "leetcode";
+    char* needle = "leeto";
 
     int result = strStr(haystack, needle);
 
