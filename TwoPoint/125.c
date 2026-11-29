@@ -1,37 +1,24 @@
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 
 bool isPalindrome(char* s) {
     int i = 0;
     int j = strlen(s) - 1;
-    int a, b;
 
-    while (1) {
-        if ((s[i] == '\0') || (j < 0)) break;
+    while (i < j) {
+        while (i < j && !isalnum(s[i])) i++;
 
-        a = s[i];
-        b = s[j];
+        while (i < j && !isalnum(s[j])) j--;
 
-        if (65 <= a && a <= 90) a += 32;
-        else if ((a < 97 || a > 122) && !(57 >= a && a >= 48)) {
-            i++;
-            continue;
-        }
-
-        if (65 <= b && b <= 90) b += 32;
-        else if ((b < 97 || b > 122) && !(57 >= b && b >= 48)) {
-            j--;
-            continue;
-        }
-
-        if (a == b) {
+        if (tolower(s[i]) == tolower(s[j])) {
             i++;
             j--;
         }
         else return false;
     }
-    
+
     return true;
 }
 
