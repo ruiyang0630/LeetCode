@@ -26,19 +26,26 @@ bool isPalindrome(struct ListNode* head) {
     mid = list_len / 2;
     stack = malloc(sizeof(int) * mid);
 
-    while (1) {
-        if (head == NULL) return true;
+    while (stack_top < mid) {
+        stack[stack_top++] = head->val;
+        head = head->next;
+    }
+    
+    if (list_len % 2 != 0) head = head->next;
 
-        while (stack_top < mid) {
-            stack[stack_top++] = head->val;
+    while (1) {
+        if (head == NULL) {
+            free(stack);
+            return true;
+        }
+
+        if (stack[--stack_top] == head->val) {
             head = head->next;
         }
-        
-        if (list_len % 2 != 0) stack_top--;
-        else if (stack[--stack_top] == head->val) {
-            head = head->next;
+        else {
+            free(stack);
+            return false;
         }
-        else return false;
     }
 }
 
