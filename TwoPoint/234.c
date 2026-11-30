@@ -7,46 +7,46 @@ typedef struct ListNode{
     struct ListNode *next;
 } ListNode;
 
+struct ListNode* reverseList(struct ListNode* head) {
+    struct ListNode* prev = NULL;
+    struct ListNode* next = NULL;
+
+    while (head != NULL) {
+        next = head->next;
+        head->next = prev;
+        prev = head;
+        head = next;
+    }
+
+    return prev;
+}
+
 bool isPalindrome(struct ListNode* head) {
-    struct ListNode *node = head;
-    int list_len = 1;
-    int mid;
-    int *stack;
-    int stack_top = 0;
+    struct ListNode* slow = head;
+    struct ListNode* fast = head;
+    struct ListNode* half_reversed;
 
     if (head->next == NULL) return true;
 
-    while (1) {
-        if (node->next == NULL) break;
-
-        node = node->next;
-        list_len++;
+    while (fast->next != NULL && fast->next->next != NULL) {
+        slow = slow->next;
+        fast = fast->next->next;
     }
 
-    mid = list_len / 2;
-    stack = malloc(sizeof(int) * mid);
+    half_reversed = reverseList(slow->next);
 
-    while (stack_top < mid) {
-        stack[stack_top++] = head->val;
-        head = head->next;
-    }
-    
-    if (list_len % 2 != 0) head = head->next;
 
     while (1) {
-        if (head == NULL) {
-            free(stack);
-            return true;
-        }
+        if (head == NULL || half_reversed == NULL) break;
 
-        if (stack[--stack_top] == head->val) {
-            head = head->next;
-        }
+        if (head->val != half_reversed->val) return false;
         else {
-            free(stack);
-            return false;
+            head = head->next;
+            half_reversed = half_reversed->next;
         }
     }
+
+    return true;
 }
 
 int main() {
