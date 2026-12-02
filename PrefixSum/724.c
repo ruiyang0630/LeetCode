@@ -1,31 +1,21 @@
 #include <stdio.h>
-#include <stdlib.h>
 
 
 int pivotIndex(int* nums, int numsSize) {
-    int* prefix_sum;
-    int pivot_idx = 0;
+    int total_sum = 0;
+    int left_sum = 0;
 
     if (numsSize == 1) return 0;
 
-    prefix_sum = (int*)malloc(sizeof(int) * (numsSize + 1));
-    prefix_sum[0] = 0;
+    for (int i=0; i<numsSize; i++) total_sum += nums[i];
 
-    for (int i=0; i<numsSize; i++) prefix_sum[i+1] = prefix_sum[i] + nums[i];
+    for (int i=0; i<numsSize; i++) {
+        if (left_sum == total_sum - nums[i] - left_sum) return i;
 
-    while (1) {
-        if(prefix_sum[pivot_idx] == (prefix_sum[numsSize] - prefix_sum[pivot_idx+1])) {
-            free(prefix_sum);
-            return pivot_idx;
-        }
-
-        pivot_idx++;
-
-        if (pivot_idx + 1 > numsSize) {
-            free(prefix_sum);
-            return -1;
-        }
+        left_sum += nums[i];
     }
+
+    return -1;
 }
 
 int main() {
