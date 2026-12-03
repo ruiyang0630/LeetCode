@@ -3,14 +3,14 @@
 
 int minStartValue(int* nums, int numsSize) {
     int sum=0;
-    int result = 1;
+    int result = 0;
     
     for (int i=0; i<numsSize; i++) {
         sum += nums[i];
-        if (sum < 0 && sum < result) result = sum;
+        if (sum < result) result = sum;
     }
 
-    return result < 0 ? (result * -1) + 1 : result;
+    return 1 - result;
 }
 
 int main() {
