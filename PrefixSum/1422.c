@@ -1,21 +1,22 @@
 #include <stdio.h>
+#include <limits.h>
 
 
 int maxScore(char* s) {
-    int right_sum = 0;
-    int left_sum = 0;
-    int result = -1;
-
-    for (int i=0; s[i]!='\0'; i++) if (s[i] == '1') right_sum++;
+    int zeros = 0;
+    int ones = 0;
+    int diff = INT_MIN;
 
     for (int i=0; s[i+1]!='\0'; i++) {
-        if (s[i] == '0') left_sum++;
-        else right_sum--;
+        if (s[i] == '0') zeros++;
+        else ones++;
 
-        if ((left_sum + right_sum) > result) result = left_sum + right_sum;
+        if (zeros-ones > diff) diff = zeros-ones;
     }
 
-    return result;
+    if (s[zeros + ones] == '1') ones++;
+
+    return diff + ones;
 }
 
 int main() {
