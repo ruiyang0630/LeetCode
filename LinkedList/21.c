@@ -7,34 +7,24 @@ typedef struct ListNode {
 } ListNode;
 
 struct ListNode* mergeTwoLists(struct ListNode* list1, struct ListNode* list2) {
-    struct ListNode* prev = NULL;
-    struct ListNode* temp;
-    struct ListNode* head;
-
-    if (list1 == NULL) head = list2;
-    else head = list1;
+    struct ListNode dummy = {0, NULL};
+    struct ListNode* head = &dummy;
 
     while (list1 != NULL && list2 != NULL) {
-        if (list2->val < list1->val) {
-            if (prev != NULL) prev->next = list2;
-            else head = list2;
-
-            prev = list2;
-            temp = list2->next;
-            list2->next = list1;
-            list2 = temp;
-        }
-        else {
-            prev = list1;
+        if (list1->val <= list2->val) {
+            head->next = list1;
             list1 = list1->next;
         }
+        else {
+            head->next = list2;
+            list2 = list2->next;
+        }
+        head = head->next;
     }
 
-    if (prev != NULL && list2 != NULL) {
-        prev->next = list2;
-    }
-
-    return head;
+    head->next = (list1 != NULL) ? list1 : list2;
+    
+    return dummy.next;
 }
 
 int main() {
