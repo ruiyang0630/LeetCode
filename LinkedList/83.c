@@ -7,25 +7,14 @@ typedef struct ListNode {
 } ListNode;
 
 struct ListNode* deleteDuplicates(struct ListNode* head) {
-    struct ListNode* result;
-    struct ListNode* temp_pt;
-    bool isDuplicate = false;
+    struct ListNode* curr = head;
 
-    result = temp_pt = head;
-
-    while (head != NULL) {
-        if (temp_pt->val != head->val && isDuplicate) {
-            temp_pt->next = head;
-            temp_pt = head;
-            isDuplicate = false;
-        }
-        else if (head->next == NULL) temp_pt->next = NULL;
-        else isDuplicate = true;
-        
-        head = head->next;
+    while (curr != NULL && curr->next != NULL) {
+        if (curr->val == curr->next->val) curr->next = curr->next->next;
+        else curr = curr->next;
     }
 
-    return result;
+    return head;
 }
 
 int main() {
