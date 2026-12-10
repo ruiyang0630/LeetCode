@@ -7,20 +7,14 @@ typedef struct ListNode {
 } ListNode;
 
 struct ListNode* removeElements(struct ListNode* head, int val) {
-    struct ListNode dummy = {0, NULL}; 
+    struct ListNode dummy = {0, head}; 
     struct ListNode* tail = &dummy;
 
-    while (head != NULL)
+    while (tail != NULL && tail->next != NULL)
     {   
-        if (head->val != val) {
-            tail->next = head;
-            tail = tail->next;
-        }
-
-        head = head->next;
+        if (tail->next->val == val) tail->next = tail->next->next;
+        else tail = tail->next;
     }
-
-    if (tail->next != NULL) tail->next = NULL;
 
     return dummy.next;
 }
