@@ -2,13 +2,23 @@
 
 
 int mySqrt(int x) {
-    long long result = x / 2;
+    int mid;
+    int left = 1;
+    int right = x / 2;
+    long long sq;
 
-    while (result * result > x) result /= 2;
-    
-    while (result * result <= x) result += 1;
+    if (x < 2) return x;
 
-    return result - 1;
+    while (left <= right) {
+        mid = left + ((right - left) / 2);
+        sq = (long long)mid * mid;
+
+        if (sq == x) return mid;
+        else if (sq > x) right = mid - 1;
+        else if (sq < x) left = mid + 1;
+    }
+
+    return right;
 }
 
 int main() {
