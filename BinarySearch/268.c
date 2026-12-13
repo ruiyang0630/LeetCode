@@ -2,15 +2,11 @@
 
 
 int missingNumber(int* nums, int numsSize) {
-    int r = 0;
-    int expect = 0;
+    int missing = numsSize;
 
-    for (int i=0; i<numsSize; i++) {
-        expect += i + 1;
-        r += nums[i];
-    }
+    for (int i=0; i<numsSize; i++) missing ^= nums[i] ^ i;
 
-    return expect - r;
+    return missing;
 }
 
 int main() {
