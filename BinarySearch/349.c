@@ -2,30 +2,21 @@
 #include <stdlib.h>
 
 
-typedef struct {
-    bool used;
-    bool duplicate;
-} HashItem;
-
 int* intersection(int* nums1, int nums1Size, int* nums2, int nums2Size, int* returnSize) {
-    HashItem hashMap[1001] = {false, false};
+    bool hashMap[1001] = {false};
     int j = 0;
     int temp;
     int* r;
 
-    r = nums1Size >= nums2Size ? malloc(sizeof(int) * nums1Size) : malloc(sizeof(int) * nums2Size);
+    r = nums1Size <= nums2Size ? malloc(sizeof(int) * nums1Size) : malloc(sizeof(int) * nums2Size);
     
-    for (int i=0; i<nums1Size; i++) {
-        temp = nums1[i];
-
-        if (hashMap[temp].used == false) hashMap[temp].used = true;
-    }
+    for (int i=0; i<nums1Size; i++) hashMap[nums1[i]] = true;
 
     for (int i=0; i<nums2Size; i++) {
         temp = nums2[i];
 
-        if (hashMap[temp].used == true && hashMap[temp].duplicate == false) {
-            hashMap[temp].duplicate = true;
+        if (hashMap[temp] == true) {
+            hashMap[temp] = false;
             r[j++] = temp;
         }
     }
