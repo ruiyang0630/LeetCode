@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+
+bool isPowerOfFour(int n) {
+    if (n <= 0) return false;
+    if (n == 1) return true;
+
+    return n % 4 == 0 && isPowerOfFour(n / 4);
+}
+
+int main() {
+    int n = 64;
+    bool result;
+
+    result = isPowerOfFour(n);
+    
+    printf(result ? "true" : "false");
+
+    return 0;
+}
