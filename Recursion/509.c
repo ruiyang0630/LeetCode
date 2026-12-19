@@ -4,17 +4,27 @@
 int fib(int n){
     int a = 0;
     int b = 1;
-    int next;
+    int c, d;
 
-    if (n == 0) return 0;
+    if (n <= 0) return 0;
 
-    for (int i=1; i<n; i++) {
-        next = a + b;
-        a = b;
-        b = next;
+    for (int bit=30; bit >= 0; bit--) {
+        c = a * (2*b - a);
+        d = a*a + b*b;
+        
+        if (n >> bit == 0) continue;
+
+        if ((n >> bit) & 1) {
+            a = d;
+            b = c + d;
+        }
+        else {
+            a = c;
+            b = d;
+        }
     }
 
-    return b;
+    return a;
 }
 
 int main() {
