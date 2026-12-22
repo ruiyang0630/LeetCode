@@ -11,26 +11,33 @@ typedef struct TreeNode{
 int* postorderTraversal(struct TreeNode* root, int* returnSize) {
     int* r = malloc(sizeof(int) * 101);
     struct TreeNode* stack[101];
-    struct TreeNode* node;
-    struct TreeNode* visited;
     int r_ptr = 0;
     int top_ptr = 0;
+    int temp;
+    int i = 0;
+    int j;
+
+    if (root == NULL) {
+        *returnSize = r_ptr;
+        return r;
+    }
 
     while(root != NULL || top_ptr > 0) {
         while(root != NULL) {
             stack[top_ptr++] = root;
-            root = root->left;
+            r[r_ptr++] = root->val;
+            root = root->right;
         }
-        
-        node = stack[top_ptr - 1];
 
-        if (node->right != NULL && node->right != visited) root = node->right;
-        else {
-            r[r_ptr++] = node->val;
-            visited = node;
-            top_ptr--;
-        }
-        
+        root = stack[--top_ptr];
+        root = root->left;
+    }
+
+    j = r_ptr - 1;
+    while (i < j) {
+        temp = r[i];
+        r[i++] = r[j];
+        r[j--] = temp;
     }
 
     *returnSize = r_ptr;
