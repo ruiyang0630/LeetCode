@@ -104,7 +104,7 @@ int main() {
     printf("%d ", r);
 
     myStackEmpty(obj);
-    printf(r ? "true" : "fasle");
+    printf(r ? "true" : "false");
 
     myStackFree(obj);
     
